@@ -8,24 +8,26 @@ OCDebugger 使用MIT开源协议.
 
 ## 功能
 
-### Remote and Local Dashboard
+### 远程和本机调试面板
 
-To read debug data, you can shake your mobile phone any time, or use PC/Mac open web application (http://xxxx.com)
+要查看调试数据，你可以在任何时候摇一摇你的手机，或者打开Web应用 (http://xxxx.com)
 
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/0.png)
 
-### HTTP Watcher (Network Traffic Debugging)
-OCDebugger use NSURLProtocol sniff all network connections. All you need to do is, open web application, wait for the connection information comes.
+### HTTP连接监听器
+
+OCDebugger 使用 NSURLProtocol 方法嗅探所有网络连接。你只需要打开浏览器，静候网络连接信息到来。
 
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/1.png)
 
-OCDebugger use Foundation Framework sniff network traffic. This means that all http/https is debuggable.
-And, all trading network library can be sniffer by OCDebugger including ```AFNetworking```/```SDWebImage``` etc. But, if network library use ```CFNetwork``` C++ function, OCDebugger HTTP Watcher will have no effects.
+由于OCDebugger使用的是Foundation Framework提供的方法嗅探网络，这就意味着所有的http/https连接都可以被感知到。
+所有流行网络封装库都可以被嗅探到，包括AFNetwoking/SDWebImage。
+但是，如果网络库是使用更底层的CFNetwork或者C++封装的话，OCDebugger连接监听是不会有任何作用的。
 
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/2.png)
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/3.png)
 
-OCDebugger will handle less 32K response data, and send to server, web application will try to convert JSON into pretty style. The request header and response header are also handled.
+OCDebugger 会将小于32K的数据发送到服务器， Web应用会尝试将内容转换成美化的JSON样式。请求、回应的头部也会被捕获到。
 
 ### Remote and Local Logging
 OCDebugger makes logging much easier than you thing. You ```#import "OCDebugger.h"``` into prefix header file. That's enough. All NSLog() message will send to server and save in local.
