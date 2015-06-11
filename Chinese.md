@@ -29,19 +29,19 @@ OCDebugger 使用 NSURLProtocol 方法嗅探所有网络连接。你只需要打
 
 OCDebugger 会将小于32K的数据发送到服务器， Web应用会尝试将内容转换成美化的JSON样式。请求、回应的头部也会被捕获到。
 
-### Remote and Local Logging
-OCDebugger makes logging much easier than you thing. You ```#import "OCDebugger.h"``` into prefix header file. That's enough. All NSLog() message will send to server and save in local.
-And we eager to do more, we want to debug like ```lldb```, and we will finish it next version.
+### 远程和本地 Log
+OCDebugger 使得 log 变得更轻松简单。 你只需要接照正常的安装步骤就可以启用OCDLog，所有的NSLog()都会转发到服务器和本地，而同时NSLog的日志也会同时出现在控制台。
+TODO:我们希望做得更完美，我们希望能远程地进行类似lldb一样的调试。
 
-_**All logging is realtime transferring.**_
+_**所有的log都是实时传输的。**_
 
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/4.png)
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/5.png)
 
-### Debug Point
-OCDebugger invent a way to debug faster, the Debug Point! We call it Point.
-If you want to replace a variable while running an app, how can you do with that? Maybe you will setup an remote server, set a JSON mapping file? Maybe you will use local code to perform it?
-Here is an example.
+### 调试点
+OCDebugger 发现了一种更快捷的调试方法，调试点！
+试想，在程序运行的过程中，如果你想替换某个变量，你会怎么做呢？你会在服务器上面建一个JSON文件？你会在本地用复杂的代码实现？
+以下是我们的方法。
 ```
 - (BOOL)testPoint {
     OCDValuePoint(@"test", YES);
@@ -53,8 +53,8 @@ Here is an example.
     return @"What?";
 }
 ```
-We add point into ```testPoint``` and ```testText``` method, and then, if we make Point valid, it will return the assigning value or object.
-The difference of ```OCDValuePoint``` and ```OCDObjectPoint``` is, ```OCDValuePoint``` returns bool/int value, ```OCDObjectPoint``` returns NSObject.
+我们添加了各一个调试点到```testPoint```和```testText```，如果我们将这些调试点设为“生效”，那么它就会提前地返回我们指定的值或者对象。
+```OCDValuePoint```和```OCDObjectPoint```的不同之处在于, ```OCDValuePoint``` 返回 bool/int 值, ```OCDObjectPoint``` 返回对象.
 
 We use local or remote control make Point valid or invalid.
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/6.png)
