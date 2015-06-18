@@ -14,7 +14,7 @@ Charles 是唐巧在《iOS开发进阶》一书中着重简介的，对于iOS开
 
 ## OCDebugger 功能点
 ### 网络工具
-1. 支持SSL代理，无需生成伪证书即可捕获所有http/https请求。
+1. 支持SSL（非代理方式），无需生成伪证书即可捕获所有http/https请求。
 2. 支持Restful接口调试（未来可能会支持Protobuf、WUP调试），可以直接将JSON格式化。
 3. 支持重发网络请求，并且网络请求是在真机中再次执行的。
 4. 支持修改网络请求参数（Header、URL、Body、Method），修改后可重发网络请求。
