@@ -27,22 +27,22 @@ For this reason, I also began to refer PonyDebugger developed new debugging tool
 3. Finder view delete and fix sandbox files.
 
 ## OCDebugger Installing
-### use CocoaPods
+### Use CocoaPods
 add ```pod 'OCDebugger'``` to Podfile ,and pod install
-### request appid and apptoken
+### Request appid and apptoken
 Use any kinds of web browser [Dashboard](http://ocdebugger.sinaapp.com/dashboard/) at the top-right side of Dashboard click "Request AppID", just wait a moment, you will gain your appid and apptoken, copy it.
-### 配置代码
-在 Pod install 好后的工程中，在AppDelegate的 ```applicaton:didFinishLaunchingWithOptions:``` 代码块内，粘贴以下代码
+### Configure
+after Pod install ，at AppDelegate ```applicaton:didFinishLaunchingWithOptions:``` block,paste below code
 ```
 [OCDebugger setAppID:@"yourappid" appToken:@"yourapptoken"];
 [OCDebugger setEnabled:YES];
 ```
-### 查看数据
-在Dashboard中，右上角点击Change AppID，输入你的appid和apptoken就可以开始查看数据了，这个时候，你的应用就可以Run起来了。
+### View data
+at Dashboard, click top-right side Change AppID，input your appid and apptoken, and then run your app。
 
-## 使用 OCDebugeer 协助 iOS开发
-### 截取iPhone上的网络封包
-#### 嗅探
+## Use OCDebugeer helps iOS developer
+### Sniff iPhone network connections
+#### Sniff
 OCDebugger 默认就会将你所有的http/https请求数据发往服务器，你不需要进行其它代理设置。在Dashboard中，你可以看到类似下图的信息。
 
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/1.png)
