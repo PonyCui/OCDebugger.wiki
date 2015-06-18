@@ -90,18 +90,19 @@ To iOS real machine Specify the IP address for a domain name is not easy, even i
 [OCDebugger setHost:@"www.github.com" IPAddress:@"127.0.0.1"];
 ```
 
-### 调试工具
-#### 远程+本地NSLog()
+### Debug tools
+#### remote and local NSLog()
 
-Pony曾经使用过NSLog、DDLog，两者都不尽人意，当真机不使用USB连接到xcode时，想要看一下log都不容易。为此，OCDebugger集成了log保存、发送到服务器功能，这个功能是默认开启的。
+Pony had used NSLog, DDLog, both of which are less than satisfactory, really does not use the USB connection to xcode, you want to look at the log is not easy. To this end, OCDebugger integrated log save, send to the server functionality, this feature is enabled by default.
 
-要查看Log，只需要打开Dashboard，在Online Deivces中点选你要查看Log的机器就可以看到了。
+To view the Log, only need to open the Dashboard, click the Online Deivces you want to view the Log of the machine you can be seen.
 
-你也可以在真机上查看Log，在任意界面，摇一摇你的iPhone，就会弹出actionSheet，选中Log按钮即可。
+You can also see Log on real machine, at any interface, shake your iPhone, it will pop up actionSheet, select the Log button.
 
-#### Point 指定代码返回点
+#### Point
 
-Pony 会经常使用这个功能实现一件事情，那就是在真机中快速切换接口的“正式环境”和“测试环境”，像以下代码就是简单的做法
+Pony will often use this feature to achieve one thing, and that is the real machine interface, fast switching "formal environment" and "test environment", as the following code is a simple practice
+
 ```
 - (BOOL)isTestEnvironment {
     OCDValuePoint(@"测试环境", YES);
@@ -109,29 +110,29 @@ Pony 会经常使用这个功能实现一件事情，那就是在真机中快速
 }
 ```
 
-当需要切换环境的时候，摇一摇iPhone，选择Debug Point，就可以打开或者关闭测试环境了。当然了，Point的用途不限于此。
+When the need to switch the environment, shake iPhone, select Debug Point, you can turn on or off the test environment. Of course, Point of use is not limited thereto.
 
 #### Finder
 
-当开发者想查看应用沙箱内的文件时，最原始的方法是把手机连到Mac上，使用ifunbox等工具查看。
+When developers want to view the application sandbox files, the most primitive way is to connect your phone to the Mac, using tools such ifunbox view.
 
-我们有没有更简捷的方法？ OCDebugger 默认就支持这个功能，使用Dashboard，在Online devices中选择需要操作的设备，选择Finder选项卡，输入你想要执行的shell命令即可。** 根目录是沙箱主目录 **
+We have no more simple way? OCDebugger default to support this feature, use the Dashboard, select the device to be operated in Online devices, select Finder tab, enter the command you want to execute the shell can be. ** Sandbox root directory is the home directory **
 
-1. 使用ls浏览当前目录文件
-2. 使用rm删除文件
-3. 使用vi编辑文件
-4. 使用cd切换目录
+1. use ls list files
+2. use rm delete files
+3. use vi edit a file
+4. use cd change path
 
-OCDebugger 只封装了一小部分有用的命令，希望你喜欢
+OCDebugger only a small part of the package of useful commands, hope you like.
 
-## 终语
+## Ending
 
-OCDebugger 只是Pony在工作时间以外的一个小作品，其中必然存在很多缺陷，欢迎各种提出issue指正，虽作出很大努力，但很多代码都未严格编写，难免阅读困难。
+Pony OCDebugger just outside working hours a little work, which, of course, there are many defects, welcomed the various proposed issue corrected, although considerable effort, but none of strict write a lot of code, it is inevitable dyslexia.
 
-在应用上线前，务必将 OCDebugger 从 Podfile 文件中移除，并执行 pod update。
+Before you apply on-line, be sure to OCDebugger removed from Podfile file and execute pod update.
 
-Pony 会继续开发OCDebugger，加入更多功能。
+Pony will continue to develop OCDebugger, added more features.
 
-## 参考
+## Reference
 
-1. 部分文字参考《iOS开发进阶》第3章 唐巧 著。
+1. 《iOS开发进阶》第3章 唐巧 著。
