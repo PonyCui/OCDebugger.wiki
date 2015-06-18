@@ -42,50 +42,50 @@ at Dashboard, click top-right side Change AppID，input your appid and apptoken,
 
 ## Use OCDebugeer helps iOS developer
 ### Sniff iPhone network connections
-#### Sniff
-OCDebugger 默认就会将你所有的http/https请求数据发往服务器，你不需要进行其它代理设置。在Dashboard中，你可以看到类似下图的信息。
+#### Sniffer
+OCDebugger default will be all you http / https requests data to the server, you do not need other proxy settings. In the Dashboard, you can see something like the following information.
 
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/1.png)
 
-1. Device ID 是你的设备ID，每台设备都拥有一个六位数的ID；
-2. 表格的顶部输入框可以筛选出你想的结果。
-3. 点按Clear可以清空所有结果
+1. Device ID is your device ID, each device has a six-digit ID;
+2. The table at the top of the input box to filter out results you want.
+3. Tap Clear to empty all results
 
-#### 查看结果
-要查看具体的请求结果，点击对应的Host或者Path，弹出层中已经的Request、Response分别对应请求内容、响应内容，其中响应内容如果符合JSON格式则会自动转换成JSONEditor方便阅读。
+#### View Results
+To see the specific results of the request, click on the corresponding Host or Path, pop-up layer has the Request, Response corresponding to the requested content, in response to the content, which respond to the contents if they meet the JSON format will be automatically converted into JSONEditor easy reading.
 
-#### 修改请求内容以及重发请求
-有些时候为了调试服务器的接口，我们需要反复不同参数的网络请求。OCDebugger也可以方便地实现网络请求的修改和重发功能。
+#### Modification request content and the retransmission request
+Sometimes in order to debug the server's interface, we need to repeatedly request different network parameters. OCDebugger can be easily implemented modifications and retransmission function network requests.
 
-1. 要重新发送请求，进入对应请求的详细结果页，然后点击Resend按钮即可。
-2. 要修改对应请求参数，直接在Request选项卡中修改对应参数，然后点击Resend即可。
-3. 重新发送的请求会在结果列表中标红，方便开发者区分。
+1. To re-send the request to enter the corresponding request detailed results page, then click the Resend button.
+2. To modify the corresponding request parameters, modify the corresponding parameter directly in the Request tab, and then click Resend can.
+3. resend request will be successful red in the results list, enabling developers to easily distinguished.
 
-#### Mapping 功能
-OCDebugger 的Mapping功能与Charles的Map功能保持一持，Mapping功能可以将指定的网络请求重定向到另一个网址。
-在HTTP Connections标题的右侧，有一个 Modifier 入口，点击它。
+#### Mapping Function
+Mapping functions OCDebugger with Charles's Map feature to keep a hold, Mapping feature allows you to specify a network request is redirected to another URL.
+HTTP Connections heading in the right side, there is a Modifier entry, click on it.
 
-然后点击“Create Mapping Rule”，即可看到如下对话框
+Then click "Create Mapping Rule", you can see the following dialog
 
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/9.png)
 
-我们需要分别填写网络重定向的源地址和目的地址，对于不需要限制或者不需要修改的条件，留空就可以了。上图是一个示例，把所有www.google.com的请求重定向到www.github.com
+We need to fill in each source and destination addresses of network redirection that do not need or do not need to modify the conditions of restrictions, empty it. The figure is an example, to redirect all requests to www.google.com www.github.com
 
-#### Rewrite 功能
-Rewrite 功能适合对符合条件的网络请求进行替换（目前只支持简单查找替换，只支持替换返回结果）。
-你需要打开 Modifier 窗口，然后点选 Rewrite 选项卡，点击 "Create Rewrite Rule"，即可看到如下对话框
+#### Rewrite function
+Rewrite functions are suitable to meet the requirements of network requests to be replaced (currently only supports simple search and replace, which only supports alternate return results).
+You need to open the Modifier window, then click Rewrite tab, click on the "Create Rewrite Rule", you can see the following dialog
 
 ![](https://raw.githubusercontent.com/PonyCui/OCDebugger/master/README_Resources/10.png)
 
-上图的示例是，我们把www.github.com域名下的所有请求结果中的GitHub字样替换为Hacked。
+The figure is an example, we have the word of all requests result www.github.com under the domain name of GitHub replaced Hacked.
 
-#### 注意点
+#### Attention
 
-需要注意的是，Mapping和Rewrite功能是需要从服务器中获取数据后才能生效的，因此，在应用则启动的时候，会有短暂的不可用状态（后面版本会加入缓存机制）。
+Note that, Mapping and Rewrite function after need to get data from the server to take effect, therefore, the application is started, there will be a brief unusable state (later versions will join the caching mechanism).
 
-#### Hosts绑定
+#### Hosts
 
-要在iOS真机中为某个域名指定IP地址并不容易，即使是越狱机器的设置也相当麻烦，使用OCDebugger，只需一句话即可完成hosts的绑定
+To iOS real machine Specify the IP address for a domain name is not easy, even if the machine is jailbreak, use OCDebugger, just a word to complete the hosts bind.
 ```
 [OCDebugger setHost:@"www.github.com" IPAddress:@"127.0.0.1"];
 ```
