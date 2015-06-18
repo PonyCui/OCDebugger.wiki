@@ -1,5 +1,3 @@
-#最适合iOS开发者使用的调试工具 OCDebugger
-
 ## OCDebugger 简介
 
 在iOS的开发过程中，一个易用、高效的调试工具，对于开发者来说能起到事半功倍的效果。我曾经使用过很多网络抓包工具，包括Fiddler、Paros、Charles、PonyDebugger，这些工具都各有优点，但同时存在一些缺点。
@@ -131,3 +129,7 @@ OCDebugger 只是Pony在工作时间以外的一个小作品，其中必然存�
 在应用上线前，务必将 OCDebugger 从 Podfile 文件中移除，并执行 pod update。
 
 Pony 会继续开发OCDebugger，加入更多功能。
+
+## 参考
+
+1. 部分文字参考《iOS开发进阶》第3章 唐巧 著。
